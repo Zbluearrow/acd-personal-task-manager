@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+.env*
+*.local
+*.log
+/2026_5COSC026W_CW.docx
+/submission.txt
+/*_Evidence.pdf
+/*.zip
