@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "title": "Return library books",
+    "priority": "high",
+    "completed": false
+  },
+  {
+    "id": "2",
+    "title": "Plan weekly meals",
+    "priority": "medium",
+    "completed": false
+  },
+  {
+    "id": "3",
+    "title": "Review lecture notes",
+    "priority": "low",
+    "completed": true
+  },
+  {
+    "id": "4",
+    "title": "Book a study room",
+    "priority": "high",
+    "completed": false
+  },
+  {
+    "id": "5",
+    "title": "Water the herbs",
+    "priority": "medium",
+    "completed": false
+  },
+  {
+    "id": "6",
+    "title": "Organise project files",
+    "priority": "low",
+    "completed": false
+  },
+  {
+    "id": "7",
+    "title": "Collect parcel",
+    "priority": "high",
+    "completed": false
+  },
+  {
+    "id": "8",
+    "title": "Buy sketchbook",
+    "priority": "medium",
+    "completed": true
+  },
+  {
+    "id": "9",
+    "title": "Practise presentation",
+    "priority": "low",
+    "completed": false
+  },
+  {
+    "id": "10",
+    "title": "Clean bicycle chain",
+    "priority": "high",
+    "completed": false
+  },
+  {
+    "id": "11",
+    "title": "Back up photos",
+    "priority": "medium",
+    "completed": false
+  },
+  {
+    "id": "12",
+    "title": "Renew travel pass",
+    "priority": "low",
+    "completed": false
+  }
+]

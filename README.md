@@ -11,3 +11,7 @@ Vite uses the repository path for assets. HashRouter keeps the route after the h
 ## AI use
 
 OpenAI Codex reviewed the brief, planned the milestones and generated the initial configuration, React shell and styling. All code in this initial version was AI-assisted.
+
+## Data and checks
+
+Each record in `public/data/tasks.json` has a unique string ID, a title, a priority (low, medium or high) and a boolean completion flag. Run `npm test` to execute the Vitest data checks once in Node. GitHub Actions runs the tests and build before publishing the [Pages preview](https://zbluearrow.github.io/acd-personal-task-manager/) from main.
