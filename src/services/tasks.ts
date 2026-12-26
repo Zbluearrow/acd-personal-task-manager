@@ -23,3 +23,11 @@ export function parseTasks(data: unknown): Task[] {
   }
   return data
 }
+
+export async function fetchTasks(signal?: AbortSignal): Promise<Task[]> {
+  const response = await fetch(`${import.meta.env.BASE_URL}data/tasks.json`, { signal })
+  if (!response.ok) {
+    throw new Error(`Could not load tasks (${response.status})`)
+  }
+  return parseTasks(await response.json())
+}

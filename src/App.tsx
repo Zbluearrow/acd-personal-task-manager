@@ -1,4 +1,5 @@
 import { HashRouter, Link, NavLink, Outlet, Route, Routes } from 'react-router-dom'
+import { TasksPage } from './pages/TasksPage'
 
 function Layout() {
   return <>
@@ -15,9 +16,10 @@ function Layout() {
 
 function Home() {
   return <>
-    <p>Personal task manager</p>
+    <p className="eyebrow">Personal task manager</p>
     <h1>Plan your day</h1>
-    <Link to="/tasks">View tasks →</Link>
+    <p>Keep everyday work in one clear list.</p>
+    <Link className="primary-link" to="/tasks">View tasks →</Link>
   </>
 }
 
@@ -26,7 +28,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="tasks" element={<h1>Tasks</h1>} />
+        <Route path="tasks" element={<TasksPage />} />
         <Route path="*" element={<><h1>Page not found</h1><Link to="/">Return home</Link></>} />
       </Route>
     </Routes>
