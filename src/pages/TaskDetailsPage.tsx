@@ -36,6 +36,7 @@ export function TaskDetailsPage() {
     <Link className="back-link" to="/tasks">← All tasks</Link>
     <p className="eyebrow">{task.priority} priority</p>
     <h1 id="task-heading">{task.title}</h1>
+    <Link className="primary-link" to={`/tasks/${task.id}/edit`}>Edit task</Link>
     <dl className="task-details">
       <div>
         <dt>Status</dt>

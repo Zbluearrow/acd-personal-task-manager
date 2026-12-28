@@ -3,6 +3,7 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { TaskDetailsPage } from './pages/TaskDetailsPage'
+import { TaskFormPage } from './pages/TaskFormPage'
 import { TasksPage } from './pages/TasksPage'
 import { useAuthStore } from './stores/authStore'
 
@@ -54,7 +55,9 @@ export function App() {
         <Route path="login" element={<LoginPage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="tasks" element={<TasksPage />} />
+          <Route path="tasks/new" element={<TaskFormPage />} />
           <Route path="tasks/:taskId" element={<TaskDetailsPage />} />
+          <Route path="tasks/:taskId/edit" element={<TaskFormPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

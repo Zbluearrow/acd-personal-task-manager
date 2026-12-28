@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { TaskCard } from '../components/TaskCard'
 import { useTaskStore } from '../stores/taskStore'
 
@@ -15,7 +16,10 @@ export function TasksPage() {
 
   return <section aria-labelledby="tasks-heading">
     <p className="eyebrow">Your list</p>
-    <h1 id="tasks-heading">Tasks</h1>
+    <div className="page-heading">
+      <h1 id="tasks-heading">Tasks</h1>
+      {status === 'ready' && <Link className="primary-link" to="/tasks/new">New task</Link>}
+    </div>
 
     {status === 'loading' && <p role="status">Loading tasks…</p>}
 
@@ -26,7 +30,7 @@ export function TasksPage() {
 
     {status === 'ready' && tasks.length === 0 && <div className="notice">
       <h2>No tasks yet</h2>
-      <p>Your task list is empty.</p>
+      <p>Create your first task to start the list.</p>
     </div>}
 
     {status === 'ready' && tasks.length > 0 && <>
