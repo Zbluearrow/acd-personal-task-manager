@@ -5,7 +5,7 @@ import { useTaskStore } from '../stores/taskStore'
 
 export function TasksPage() {
   const [query, setQuery] = useState('')
-  const { tasks, status, error, loadTasks } = useTaskStore()
+  const { tasks, status, error, lastAction, loadTasks } = useTaskStore()
 
   useEffect(() => {
     if (status === 'idle') void loadTasks()
@@ -20,6 +20,8 @@ export function TasksPage() {
       <h1 id="tasks-heading">Tasks</h1>
       {status === 'ready' && <Link className="primary-link" to="/tasks/new">New task</Link>}
     </div>
+
+    {lastAction && <p className="success-message" role="status">{lastAction}</p>}
 
     {status === 'loading' && <p role="status">Loading tasks…</p>}
 
