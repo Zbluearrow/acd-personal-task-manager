@@ -1,17 +1,30 @@
 # Daymark
 
-A personal task manager for 5COSC026W. The initial React and TypeScript shell supports Home, Tasks and a missing-page fallback. The task list is still under development.
+Daymark is a frontend-only personal task manager for 5COSC026W. It uses React, TypeScript, Zustand and a static JSON dataset. The current flow supports sign-in simulation, task loading and search, task details, creation, editing and confirmed deletion.
 
 ## Run locally
 
-Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` and follow the printed URL including `/acd-personal-task-manager/`. Run `npm run build` to type-check and build, then `npm run preview` to inspect the production bundle.
+Use Node.js 24 and npm:
+
+```bash
+npm ci
+npm run dev
+npm test
+npm run build
+```
 
 Vite uses the repository path for assets. HashRouter keeps the route after the hash so browser refreshes request the same HTML file on GitHub Pages.
 
+## How task data works
+
+The starting tasks are fetched from `public/data/tasks.json` through `src/services/tasks.ts`. Zustand in `src/stores/taskStore.ts` owns the current in-memory list. Creating, editing and deleting a task update that list immediately, and the pages show a short status message after each operation.
+
+This is deliberately frontend-only. There is no backend, database or real authentication service. The simulated sign-in token is held in memory, so signing out or reloading removes the session. Reloading also fetches the original JSON again: CRUD changes are session-only and are not persisted.
+
+## Checks and deployment
+
+Run `npm test` for the Vitest checks and `npm run build` for the TypeScript and Vite production build. GitHub Actions runs both commands before publishing the [live Daymark site](https://zbluearrow.github.io/acd-personal-task-manager/).
+
 ## AI use
 
-OpenAI Codex reviewed the brief, planned the milestones and generated the initial configuration, React shell and styling. All code in this initial version was AI-assisted.
-
-## Data and checks
-
-Each record in `public/data/tasks.json` has a unique string ID, a title, a priority (low, medium or high) and a boolean completion flag. Run `npm test` to execute the Vitest data checks once in Node. GitHub Actions runs the tests and build before publishing the [Pages preview](https://zbluearrow.github.io/acd-personal-task-manager/) from main.
+OpenAI Codex was used to review the coursework brief, plan the milestone work and assist with the initial configuration, React shell, styling and feature implementation. The student should review, test and explain the code and should write their own personal reflection. No personal evidence or private coursework material belongs in this public repository.
