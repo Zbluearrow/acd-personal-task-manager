@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Eyebrow, Feedback, Notice, PageTitle, RetryNotice } from '../components/SharedUi'
+import { Eyebrow, Feedback, PageTitle, RetryNotice } from '../components/SharedUi'
 import { useTaskStore } from '../stores/taskStore'
 
 export function TaskDetailsPage() {
