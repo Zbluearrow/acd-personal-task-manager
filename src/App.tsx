@@ -1,5 +1,6 @@
 import { HashRouter, Link, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { ActionLink, Eyebrow, PageTitle } from './components/SharedUi'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { TaskDetailsPage } from './pages/TaskDetailsPage'
@@ -20,7 +21,7 @@ function Layout() {
   return <>
     <header>
       <Link className="brand" to="/">Daymark</Link>
-      <nav aria-label="Main">
+      <nav aria-label="Primary">
         <NavLink to="/">Home</NavLink>
         {token
           ? <>
@@ -37,14 +38,24 @@ function Layout() {
 function Home() {
   const token = useAuthStore(state => state.token)
 
-  return <>
-    <p className="eyebrow">Personal task manager</p>
-    <h1>Plan your day</h1>
-    <p>Keep everyday work in one clear list.</p>
-    <Link className="primary-link" to={token ? '/tasks' : '/login'}>
-      {token ? 'View tasks →' : 'Sign in to view tasks →'}
-    </Link>
-  </>
+  return <section className="home-panel" aria-labelledby="home-heading">
+    <div className="home-copy">
+      <Eyebrow>Personal task manager</Eyebrow>
+      <PageTitle id="home-heading">Plan your day</PageTitle>
+      <p>Keep everyday work in one clear list, with enough detail to know what to do next.</p>
+      <div className="home-actions">
+        <ActionLink to={token ? '/tasks' : '/login'}>
+          {token ? 'View tasks →' : 'Sign in to view tasks →'}
+        </ActionLink>
+        <span className="home-note">Simple, focused and session-only.</span>
+      </div>
+    </div>
+    <aside className="home-card" aria-label="Daymark features">
+      <span className="home-card-mark" aria-hidden="true">✦</span>
+      <h2>A calmer starting point</h2>
+      <p>Search, edit and complete the tasks that matter today.</p>
+    </aside>
+  </section>
 }
 
 export function App() {

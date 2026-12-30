@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { TaskCard } from '../components/TaskCard'
+import { ActionLink, Eyebrow, Feedback, Notice, PageTitle, RetryNotice } from '../components/SharedUi'
 import { useTaskStore } from '../stores/taskStore'
+import { TaskCard } from '../components/TaskCard'
 
 export function TasksPage() {
   const [query, setQuery] = useState('')
@@ -15,25 +15,21 @@ export function TasksPage() {
   const visibleTasks = tasks.filter(task => task.title.toLowerCase().includes(normalisedQuery))
 
   return <section aria-labelledby="tasks-heading">
-    <p className="eyebrow">Your list</p>
+    <Eyebrow>Your list</Eyebrow>
     <div className="page-heading">
-      <h1 id="tasks-heading">Tasks</h1>
-      {status === 'ready' && <Link className="primary-link" to="/tasks/new">New task</Link>}
+      <PageTitle id="tasks-heading">Tasks</PageTitle>
+      {status === 'ready' && <ActionLink to="/tasks/new">New task</ActionLink>}
     </div>
 
-    {lastAction && <p className="success-message" role="status">{lastAction}</p>}
+    {lastAction && <Feedback>{lastAction}</Feedback>}
 
     {status === 'loading' && <p role="status">Loading tasks…</p>}
 
-    {status === 'error' && <div className="notice" role="alert">
-      <p>{error}</p>
-      <button type="button" onClick={() => void loadTasks()}>Try again</button>
-    </div>}
+    {status === 'error' && <RetryNotice message={error} onRetry={() => void loadTasks()} />}
 
-    {status === 'ready' && tasks.length === 0 && <div className="notice">
-      <h2>No tasks yet</h2>
+    {status === 'ready' && tasks.length === 0 && <Notice title="No tasks yet">
       <p>Create your first task to start the list.</p>
-    </div>}
+    </Notice>}
 
     {status === 'ready' && tasks.length > 0 && <>
       <label className="search-field">
@@ -50,10 +46,9 @@ export function TasksPage() {
       </p>
       {visibleTasks.length > 0
         ? <ul className="task-list">{visibleTasks.map(task => <TaskCard key={task.id} task={task} />)}</ul>
-        : <div className="notice">
-          <h2>No matching tasks</h2>
+        : <Notice title="No matching tasks">
           <p>Try a different search term.</p>
-        </div>}
+        </Notice>}
     </>}
   </section>
 }

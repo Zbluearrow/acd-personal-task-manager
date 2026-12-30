@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Notice, RetryNotice } from '../components/SharedUi'
 import { TaskForm } from '../components/TaskForm'
 import type { TaskFormValues } from '../services/taskForm'
 import type { Task } from '../services/tasks'
@@ -19,21 +20,16 @@ export function TaskFormPage() {
   }
 
   if (status === 'error') {
-    return <div className="notice" role="alert">
-      <p>{error}</p>
-      <button type="button" onClick={() => void loadTasks()}>Try again</button>
-    </div>
+    return <RetryNotice message={error} onRetry={() => void loadTasks()} />
   }
 
   const task = taskId ? tasks.find(item => item.id === taskId) : undefined
 
   if (taskId && !task) {
-    return <section aria-labelledby="missing-edit-heading">
-      <p className="eyebrow">Task not found</p>
-      <h1 id="missing-edit-heading">This task cannot be edited</h1>
+    return <Notice title="This task cannot be edited">
       <p>It may have been removed, or the address may be incorrect.</p>
       <Link to="/tasks">Return to tasks</Link>
-    </section>
+    </Notice>
   }
 
   const initialValues: TaskFormValues = task

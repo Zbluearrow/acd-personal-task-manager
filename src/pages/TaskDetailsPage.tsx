@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Eyebrow, Feedback, Notice, PageTitle, RetryNotice } from '../components/SharedUi'
 import { useTaskStore } from '../stores/taskStore'
 
 export function TaskDetailsPage() {
@@ -24,16 +25,13 @@ export function TaskDetailsPage() {
   }
 
   if (status === 'error') {
-    return <div className="notice" role="alert">
-      <p>{error}</p>
-      <button type="button" onClick={() => void loadTasks()}>Try again</button>
-    </div>
+    return <RetryNotice message={error} onRetry={() => void loadTasks()} />
   }
 
   if (!task) {
     return <section aria-labelledby="missing-task-heading">
-      <p className="eyebrow">Task not found</p>
-      <h1 id="missing-task-heading">That task does not exist</h1>
+      <Eyebrow>Task not found</Eyebrow>
+      <PageTitle id="missing-task-heading">That task does not exist</PageTitle>
       <p>It may have been removed, or the address may be incorrect.</p>
       <Link to="/tasks">Return to tasks</Link>
     </section>
@@ -41,9 +39,9 @@ export function TaskDetailsPage() {
 
   return <article aria-labelledby="task-heading">
     <Link className="back-link" to="/tasks">← All tasks</Link>
-    {lastAction && <p className="success-message" role="status">{lastAction}</p>}
-    <p className="eyebrow">{task.priority} priority</p>
-    <h1 id="task-heading">{task.title}</h1>
+    {lastAction && <Feedback>{lastAction}</Feedback>}
+    <Eyebrow>{task.priority} priority</Eyebrow>
+    <PageTitle id="task-heading">{task.title}</PageTitle>
     <div className="form-actions">
       <Link className="primary-link" to={`/tasks/${task.id}/edit`}>Edit task</Link>
       <button className="danger-button" type="button" onClick={handleDelete}>Delete task</button>

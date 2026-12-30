@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { Eyebrow, PageTitle } from './SharedUi'
 import { validateTaskForm, type TaskFormValues } from '../services/taskForm'
 import type { Task } from '../services/tasks'
 
@@ -35,8 +36,8 @@ export function TaskForm({
   }
 
   return <section className="form-panel" aria-labelledby="task-form-heading">
-    <p className="eyebrow">{currentTaskId ? 'Update task' : 'New task'}</p>
-    <h1 id="task-form-heading">{heading}</h1>
+    <Eyebrow>{currentTaskId ? 'Update task' : 'New task'}</Eyebrow>
+    <PageTitle id="task-form-heading">{heading}</PageTitle>
 
     <form onSubmit={handleSubmit} noValidate>
       <label className="form-field">
