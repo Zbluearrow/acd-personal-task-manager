@@ -32,8 +32,12 @@ describe('task store CRUD flow', () => {
   })
 
   it('updates and deletes the same task in memory', () => {
-    useTaskStore.getState().updateTask('first', { completed: true })
-    expect(useTaskStore.getState().tasks[0].completed).toBe(true)
+    useTaskStore.getState().updateTask('first', {
+      title: 'Plan coursework',
+      priority: 'high',
+      completed: true,
+    })
+    expect(useTaskStore.getState().tasks[0]?.completed).toBe(true)
 
     useTaskStore.getState().deleteTask('first')
     expect(useTaskStore.getState().tasks).toEqual([])
