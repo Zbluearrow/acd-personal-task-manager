@@ -13,7 +13,7 @@ describe('TaskCard', () => {
     expect(element.type).toBe('li')
     expect(taskLink.props.to).toBe('/tasks/abc')
     expect(taskLink.props.children).toBe('Plan coursework')
-    expect(priority.props.children).toBe('high priority')
+    expect(priority.props.children.join('')).toBe('high priority')
     expect(status.props.children).toBe('To do')
   })
 })
