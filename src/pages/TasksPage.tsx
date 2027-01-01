@@ -14,7 +14,7 @@ export function TasksPage() {
   const normalisedQuery = query.trim().toLowerCase()
   const visibleTasks = tasks.filter(task => task.title.toLowerCase().includes(normalisedQuery))
 
-  return <section aria-labelledby="tasks-heading">
+  return <section aria-labelledby="tasks-heading" aria-busy={status === 'loading'}>
     <Eyebrow>Your list</Eyebrow>
     <div className="page-heading">
       <PageTitle id="tasks-heading">Tasks</PageTitle>
@@ -23,7 +23,7 @@ export function TasksPage() {
 
     {lastAction && <Feedback>{lastAction}</Feedback>}
 
-    {status === 'loading' && <p role="status">Loading tasks…</p>}
+    {status === 'loading' && <p id="tasks-status" role="status">Loading tasks…</p>}
 
     {status === 'error' && <RetryNotice message={error} onRetry={() => void loadTasks()} />}
 
